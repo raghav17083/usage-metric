@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: primalabs-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-primalabs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-primalabs}
+      POSTGRES_DB: ${POSTGRES_DB:-primalabs}
+    ports:
+      - "5432:5432"
+    volumes:
+      - primalabs-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U primalabs -d primalabs"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+volumes:
+  primalabs-postgres-data:
